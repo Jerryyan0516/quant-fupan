@@ -26,6 +26,7 @@ window.__LD = function(name){
 const KLINE = window.__LD('KLINE');
 const RANK_KLINE = window.__LD('RANK_KLINE');
 const TEMP = null;
+const IDXT = {"date": "2026-12-04", "items": [{"code": "sh000001", "name": "上证指数", "date": "2026-12-04", "close": 3618.69, "ma20": 3605.35, "ma120": 3842.99, "dev": -6.18, "state": "单边下跌"}, {"code": "sz399001", "name": "深证成指", "date": "2026-12-04", "close": 10701.06, "ma20": 10779.41, "ma120": 13251.43, "dev": -18.65, "state": "单边下跌"}, {"code": "sz399006", "name": "创业板指", "date": "2026-12-04", "close": 2354.09, "ma20": 2379.03, "ma120": 3242.35, "dev": -26.63, "state": "单边下跌"}, {"code": "sh000688", "name": "科创50", "date": "2026-12-04", "close": 1361.08, "ma20": 1285.63, "ma120": 1598.2, "dev": -19.56, "state": "单边下跌"}, {"code": "bj899050", "name": "北证50", "date": "2026-12-04", "close": 829.12, "ma20": 843.26, "ma120": 1045.99, "dev": -19.38, "state": "单边下跌"}], "overall": "整体下跌"};
 const RANK = window.__LD('RANK');
 (function(){var h=location.hostname,p=location.protocol;
  if(!(p==='file:'||h==='localhost'||h==='127.0.0.1'||h==='::1')) document.documentElement.className+=' no-checkin';})();
@@ -110,6 +111,16 @@ const RANK = window.__LD('RANK');
   .pos-track{width:100%;height:18px;background:linear-gradient(90deg,rgba(37,99,235,.42),rgba(245,179,1,.42),rgba(229,72,77,.42));border-radius:9px;overflow:hidden}
   .pos-fill{height:100%;border-radius:9px;transition:width .4s ease,background .4s ease}
   .pos-meta{margin-top:10px;font-size:12px;color:var(--sub);line-height:1.7}
+  /* 指数趋势（MA20 vs MA120 ±3%，冷→暖，非涨跌语义） */
+  .idx-trend{background:#fff;border:1px solid #e8eaee;border-radius:12px;padding:14px 16px;margin:0 0 16px}
+  .idx-trend .idx-cap{font-size:12.5px;color:var(--sub);line-height:1.6;margin-bottom:2px}
+  .idx-trend .idx-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}
+  @media(max-width:860px){.idx-trend .idx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .idx-item{border:1px solid var(--line,#e8eaee);border-radius:10px;padding:10px 12px;background:var(--card,#fff)}
+  .idx-item .idx-name{font-size:12px;color:var(--sub);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .idx-item .idx-dev{font-size:19px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums}
+  .idx-item .idx-state{font-size:11px;font-weight:600;margin-top:3px}
+  .idx-item .idx-detail{font-size:10.5px;color:var(--sub);margin-top:5px;line-height:1.55;font-variant-numeric:tabular-nums}
   .pos-signal{display:inline-block;padding:2px 10px;border-radius:6px;font-size:14px;font-weight:700;margin-left:8px;vertical-align:middle}
   .pos-signal.strike{background:#e01818;color:#fff;animation:alertPulse 2.6s ease-in-out infinite}
   .pos-signal.watch{background:#fff4e0;color:#c47b00}
@@ -734,7 +745,12 @@ html.public-mode .pos-banner,html.public-mode .alert-banner{display:none!importa
       </div>
       <div class="note">每天点一次「今日打卡」：必答「今天有让我兴奋的机会吗」，再选空仓/开仓。开仓时记录仓位与思路。空仓日累计，帮你诚实看见「这个月我空了多少天」——这是防止 tilt 与马丁的保险丝。</div>
     </div>
-        <div class="cards" id="waveCards"></div>
+        <!-- 指数趋势：MA20 与 MA120 偏离（±3% 判定）；数据来自 index_daily，build 注入 const IDXT -->
+    <div class="idx-trend" id="idxTrend" style="display:none">
+      <div class="idx-cap" id="idxCap">指数趋势 · MA20 与 MA120 的偏离（±3%）—— 纯历史统计，不预测后市</div>
+      <div class="idx-grid" id="idxGrid"></div>
+    </div>
+    <div class="cards" id="waveCards"></div>
     <div class="toolbar" id="waveTb">
       <button data-n="10">近10日</button>
       <button data-n="30" class="on">近30日</button>
@@ -3662,6 +3678,32 @@ function baseOpts(extra){
 })();
 </script>
 
+<!-- 指数趋势渲染（独立脚本：不依赖选股排序块 / 仓位面板块，公网版删除后仍保留） -->
+<script>
+(function(){
+  function renderIdxTrend(){
+    var box=document.getElementById('idxTrend');
+    if(!box) return;
+    if(typeof IDXT==='undefined'||!IDXT||!IDXT.items||!IDXT.items.length){ box.style.display='none'; return; }
+    function colorOf(d){ return d>3?'#e08a2e':(d<-3?'#5b6fc9':'#8a90a0'); }
+    var g=document.getElementById('idxGrid');
+    g.innerHTML=IDXT.items.map(function(it){
+      var c=colorOf(it.dev), sign=it.dev>=0?'+':'';
+      return '<div class="idx-item">'
+        +'<div class="idx-name">'+it.name+'</div>'
+        +'<div class="idx-dev" style="color:'+c+'">'+sign+Number(it.dev).toFixed(2)+'%</div>'
+        +'<div class="idx-state" style="color:'+c+'">'+it.state+'</div>'
+        +'<div class="idx-detail">收 '+Number(it.close).toFixed(2)+' · MA20 '+Number(it.ma20).toFixed(2)+'<br>MA120 '+Number(it.ma120).toFixed(2)+'</div>'
+        +'</div>';
+    }).join('');
+    var cap=document.getElementById('idxCap');
+    if(cap&&IDXT.overall){ cap.innerHTML='指数趋势 · MA20 与 MA120 的偏离（±3%）：<b>'+IDXT.overall+'</b>（'+IDXT.date+'）—— 纯历史统计，不预测后市'; }
+    box.style.display='block';
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', renderIdxTrend); }
+  else { renderIdxTrend(); }
+})();
+</script>
 <div class="disc-legal">
   <h3>免责声明</h3>
   <ol>
