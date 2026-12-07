@@ -26,7 +26,7 @@ window.__LD = function(name){
 const KLINE = window.__LD('KLINE');
 const RANK_KLINE = window.__LD('RANK_KLINE');
 const TEMP = null;
-const IDXT = {"date": "2026-12-04", "items": [{"code": "sh000001", "name": "上证指数", "date": "2026-12-04", "close": 3618.69, "ma20": 3605.35, "ma120": 3842.99, "dev": -6.18, "state": "单边下跌"}, {"code": "sz399001", "name": "深证成指", "date": "2026-12-04", "close": 10701.06, "ma20": 10779.41, "ma120": 13251.43, "dev": -18.65, "state": "单边下跌"}, {"code": "sz399006", "name": "创业板指", "date": "2026-12-04", "close": 2354.09, "ma20": 2379.03, "ma120": 3242.35, "dev": -26.63, "state": "单边下跌"}, {"code": "sh000688", "name": "科创50", "date": "2026-12-04", "close": 1361.08, "ma20": 1285.63, "ma120": 1598.2, "dev": -19.56, "state": "单边下跌"}, {"code": "bj899050", "name": "北证50", "date": "2026-12-04", "close": 829.12, "ma20": 843.26, "ma120": 1045.99, "dev": -19.38, "state": "单边下跌"}], "overall": "整体下跌"};
+const IDXT = {"date": "2026-12-07", "items": [{"code": "sh000001", "name": "上证指数", "date": "2026-12-07", "close": 3600.62, "ma20": 3602.34, "ma120": 3839.77, "dev": -6.18, "state": "单边下跌"}, {"code": "sz399001", "name": "深证成指", "date": "2026-12-07", "close": 10599.24, "ma20": 10752.09, "ma120": 13215.99, "dev": -18.64, "state": "单边下跌"}, {"code": "sz399006", "name": "创业板指", "date": "2026-12-07", "close": 2301.07, "ma20": 2371.16, "ma120": 3229.77, "dev": -26.58, "state": "单边下跌"}, {"code": "sh000688", "name": "科创50", "date": "2026-12-07", "close": 1328.37, "ma20": 1289.2, "ma120": 1595.42, "dev": -19.19, "state": "单边下跌"}, {"code": "bj899050", "name": "北证50", "date": "2026-12-07", "close": 795.82, "ma20": 838.26, "ma120": 1042.19, "dev": -19.57, "state": "单边下跌"}, {"code": "sz399317", "name": "国证A指", "date": "2026-12-07", "close": 5766.33, "ma20": 5822.65, "ma120": 6649.36, "dev": -12.43, "state": "单边下跌"}], "overall": "整体下跌"};
 const RANK = window.__LD('RANK');
 (function(){var h=location.hostname,p=location.protocol;
  if(!(p==='file:'||h==='localhost'||h==='127.0.0.1'||h==='::1')) document.documentElement.className+=' no-checkin';})();
@@ -114,8 +114,7 @@ const RANK = window.__LD('RANK');
   /* 指数趋势（MA20 vs MA120 ±3%，冷→暖，非涨跌语义） */
   .idx-trend{background:#fff;border:1px solid #e8eaee;border-radius:12px;padding:14px 16px;margin:0 0 16px}
   .idx-trend .idx-cap{font-size:12.5px;color:var(--sub);line-height:1.6;margin-bottom:2px}
-  .idx-trend .idx-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}
-  @media(max-width:860px){.idx-trend .idx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .idx-trend .idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
   .idx-item{border:1px solid var(--line,#e8eaee);border-radius:10px;padding:10px 12px;background:var(--card,#fff)}
   .idx-item .idx-name{font-size:12px;color:var(--sub);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .idx-item .idx-dev{font-size:19px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums}
