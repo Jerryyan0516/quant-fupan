@@ -3163,9 +3163,6 @@ function baseOpts(extra){
     rec.summary=$('ccSummary').value.trim();
     rec.opportunities=$('ccOpportunities').value.trim();
     rec.quiz=sel.quiz;
-    /* 周期日记：把当日环境温度快照存进记录。
-       目的不是给建议，而是事后能回答：冰点那几天我真的兴奋了吗？高潮那几天我真的收手了吗？ */
-    if(typeof POS!=='undefined' && POS && POS.temp!=null){ rec.env={t:POS.temp,p:POS.phase5,c:POS.pct_cold,d:POS.delta}; }
     var _pnl=$('ccPnl').value.trim();
     rec.pnl=(_pnl===''||isNaN(parseFloat(_pnl)))?null:parseFloat(_pnl);
     data[t]=rec; save(data); ciSync(t,rec); render();
@@ -3245,15 +3242,6 @@ function baseOpts(extra){
     var body='';
     var stateClass=r.state==='empty'?'state-empty':(r.state==='open'?(sizePct(r.size)>=50?'state-heavy':'state-open'):'');
     body+='<div class="hist-section '+stateClass+'"><div class="hs-label">状态</div><div class="hs-value">'+(r.state==='empty'?'🟢 空仓':'🔴 开仓'+(r.size?' · '+r.size+'%':''))+(r.excited?' · 兴奋':' · 无兴奋')+'</div></div>';
-    if(r.env && r.env.p){
-      var envCol={'冰点':'#185fa5','降温':'#3f6f9e','中性':'#6b6a65','升温':'#b8791f','高潮':'#b03a3a'}[r.env.p]||'#6b6a65';
-      var envDTxt=(r.env.d>0?'+':'')+(r.env.d||0);
-      var envHit='';
-      if(r.env.p==='冰点'&&r.state==='empty') envHit=' <span style="color:#b03a3a;font-weight:700">· 容错窗口空转</span>';
-      if(r.env.p==='高潮'&&r.state==='open')  envHit=' <span style="color:#b03a3a;font-weight:700">· 容错最低处下注</span>';
-      body+='<div class="hist-section" style="background:#f7f9fc;border-left:3px solid '+envCol+'"><div class="hs-label">当日环境</div><div class="hs-value">'
-        +'<b style="color:'+envCol+'">'+r.env.p+'</b> · 温度 '+r.env.t+'（较昨日 '+envDTxt+'）'+envHit+'</div></div>';
-    }
     if(r.marketState){
       var mkMap={A:'A 极佳',B:'B 正常',C:'C 混沌',D:'D 亏钱效应',E:'E 极端风险'};
       body+='<div class="hist-section" style="background:#f0f4ff;border-left:3px solid var(--accent)"><div class="hs-label">市场状态</div><div class="hs-value">'+(mkMap[r.marketState]||r.marketState)+'</div></div>';
