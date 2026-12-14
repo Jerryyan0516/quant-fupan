@@ -26,7 +26,7 @@ window.__LD = function(name){
 const KLINE = window.__LD('KLINE');
 const RANK_KLINE = window.__LD('RANK_KLINE');
 const TEMP = null;
-const IDXT = {"date": "2026-12-11", "items": [{"code": "sz399317", "name": "国证A指", "date": "2026-12-11", "close": 5853.0, "ma20": 5786.71, "ma120": 6597.81, "dev": -12.29, "state": "单边下跌"}], "overall": "单边下跌"};
+const IDXT = {"date": "2026-12-14", "items": [{"code": "sz399317", "name": "国证A指", "date": "2026-12-14", "close": 5878.97, "ma20": 5789.1, "ma120": 6583.77, "dev": -12.07, "state": "单边下跌"}], "overall": "单边下跌"};
 const RANK = window.__LD('RANK');
 (function(){var h=location.hostname,p=location.protocol;
  if(!(p==='file:'||h==='localhost'||h==='127.0.0.1'||h==='::1')) document.documentElement.className+=' no-checkin';})();
